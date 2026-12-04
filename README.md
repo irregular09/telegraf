@@ -1,3 +1,11 @@
+---
+title: Telegraf
+emoji: 📡
+colorFrom: yellow
+colorTo: gray
+sdk: docker
+app_port: 7860
+---
 # telegraf
 Morse code, resurrected as a voice for people who can only blink. Built with Kiro for Kiroween 2026.
 
