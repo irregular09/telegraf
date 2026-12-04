@@ -2,7 +2,9 @@
 // This is the only module with app-wide state (Requirement 17.2).
 
 import * as api from "./api.js";
+import { createGapMeter } from "./gap-meter.js";
 import { bindSettingsDialog, createMenu, normalizeSettings, SETTINGS_KEY } from "./menu.js";
+import { createMorseReference } from "./morse-reference.js";
 import { clampScanInterval } from "./phrases.js";
 import { createSignalBuilder, MAX_EVENT_MS, MIN_EVENT_MS } from "./signal.js";
 import { createSwitchInput } from "./switch-input.js";
@@ -12,13 +14,21 @@ const CALIBRATION_PRESSES = 5;
 const SCAN_INTERVAL_UNITS = 15;
 const CLICK_HZ = 1000;
 const CLICK_SECONDS = 0.025;
-const SYMBOL_GLYPHS = { ".": "•", "-": "—" };
+const SYMBOL_GLYPHS = { ".": "•", "-": "—", " ": " " };
+const PENDING_LETTER = "…";
+const CALIBRATION_TEXT = {
+  dots: "Send 5 short dots at your natural speed. Use any key, a click, or a tap.",
+  dashes: "Now send 5 long dashes. Hold each press about three times as long as a dot.",
+};
 
 const el = {
   status: document.getElementById("status"),
+  calibrateInstruction: document.getElementById("calibrate-instruction"),
+  calibrateKind: document.getElementById("calibrate-kind"),
   calibrateCount: document.getElementById("calibrate-count"),
   lamp: document.getElementById("lamp"),
   symbols: document.getElementById("symbols"),
+  letters: document.getElementById("letters"),
   rawText: document.getElementById("raw-text"),
   screens: {
     calibrate: document.getElementById("calibrate"),
@@ -54,10 +64,12 @@ const state = {
   rawText: "",
   // null, a Correction_Result, or {original, corrected: null} when correction failed
   result: null,
-  provisional: "", // symbols of the word being signaled
+  provisional: "", // symbols of the word being signaled, a space after each letter
+  letters: [], // {char} slots for the current word's letters (provisional feedback)
   pendingWords: [], // {symbols} of words sent to /api/decode and not yet decoded
   settings: normalizeSettings(readStored(SETTINGS_KEY)),
-  calibrationDurations: [],
+  calibrationDots: [],
+  calibrationDashes: [],
   calibrationDownT: null,
   calibrating: false, // true while /api/calibrate is in flight
   decodeChain: Promise.resolve(),
@@ -65,6 +77,8 @@ const state = {
 };
 
 const switchInput = createSwitchInput();
+const gapMeter = createGapMeter(document.getElementById("gap-meter"));
+const reference = createMorseReference(document.getElementById("morse-reference"));
 let signalBuilder = null;
 let audioContext = null;
 
@@ -84,15 +98,22 @@ function showScreen(name) {
 }
 
 function renderSymbols() {
+  // The current letter is what follows the last committed letter's space.
+  reference.update(state.provisional.split(" ").at(-1), state.settings.showReference);
   if (!state.settings.visualSymbols) {
     el.symbols.textContent = "";
     return;
   }
   const words = [...state.pendingWords.map((w) => w.symbols), state.provisional];
   el.symbols.textContent = words
+    .map((symbols) => symbols.trim())
     .filter((symbols) => symbols.length > 0)
     .map((symbols) => [...symbols].map((s) => SYMBOL_GLYPHS[s]).join(""))
     .join(" / ");
+}
+
+function renderLetters() {
+  el.letters.textContent = state.letters.map((slot) => slot.char).join("");
 }
 
 function renderRawText() {
@@ -130,11 +151,23 @@ function playClick() {
   osc.stop(now + CLICK_SECONDS);
 }
 
+/** Calibration asks for 5 dots, then 5 dashes. */
+function renderCalibration() {
+  const onDashes = state.calibrationDots.length >= CALIBRATION_PRESSES;
+  const kind = onDashes ? "dashes" : "dots";
+  const count = onDashes ? state.calibrationDashes.length : state.calibrationDots.length;
+  el.calibrateInstruction.textContent = CALIBRATION_TEXT[kind];
+  el.calibrateKind.textContent = onDashes ? "Dashes" : "Dots";
+  el.calibrateCount.textContent = `${count} / ${CALIBRATION_PRESSES}`;
+}
+
 function startCalibration() {
   signalBuilder?.reset();
-  state.calibrationDurations = [];
+  gapMeter.stop();
+  state.calibrationDots = [];
+  state.calibrationDashes = [];
   state.calibrationDownT = null;
-  el.calibrateCount.textContent = `0 / ${CALIBRATION_PRESSES}`;
+  renderCalibration();
   showScreen("calibrate");
 }
 
@@ -144,12 +177,22 @@ function startSignaling(unit) {
     signalBuilder.setUnit(unit);
     signalBuilder.reset();
   } else {
-    signalBuilder = createSignalBuilder({ unit, onSymbol, onWord, onMessageEnd });
+    signalBuilder = createSignalBuilder({ unit, onSymbol, onLetter, onWord, onMessageEnd });
   }
+  gapMeter.stop();
   state.provisional = "";
+  state.letters = [];
   renderSymbols();
+  renderLetters();
   renderRawText();
   showScreen("signal");
+}
+
+function calibrationFailureMessage(err) {
+  if (err.status === 422) {
+    return "Your long presses were not clearly longer than your short ones. Please try again and hold the dashes longer.";
+  }
+  return `Calibration failed: ${err.message}. Please calibrate again.`;
 }
 
 function handleCalibrationSwitch(event) {
@@ -160,16 +203,16 @@ function handleCalibrationSwitch(event) {
     return;
   }
   if (state.calibrationDownT === null) return; // release of a press made elsewhere
-  const held = event.t - state.calibrationDownT;
+  const held = Math.min(MAX_EVENT_MS, Math.max(MIN_EVENT_MS, event.t - state.calibrationDownT));
   state.calibrationDownT = null;
-  state.calibrationDurations.push(Math.min(MAX_EVENT_MS, Math.max(MIN_EVENT_MS, held)));
-  const count = state.calibrationDurations.length;
-  el.calibrateCount.textContent = `${count} / ${CALIBRATION_PRESSES}`;
-  if (count < CALIBRATION_PRESSES) return;
+  const onDashes = state.calibrationDots.length >= CALIBRATION_PRESSES;
+  (onDashes ? state.calibrationDashes : state.calibrationDots).push(held);
+  renderCalibration();
+  if (state.calibrationDashes.length < CALIBRATION_PRESSES) return;
 
   state.calibrating = true;
   api
-    .calibrate(state.calibrationDurations)
+    .calibrateDotsAndDashes(state.calibrationDots, state.calibrationDashes)
     .then((unit) => {
       localStorage.setItem(UNIT_KEY, JSON.stringify(unit));
       clearStatus();
@@ -177,7 +220,7 @@ function handleCalibrationSwitch(event) {
     })
     .catch((err) => {
       console.error("Calibration failed:", err);
-      showStatus(`Calibration failed: ${err.message}. Please send 5 dots again.`);
+      showStatus(calibrationFailureMessage(err));
       startCalibration();
     })
     .finally(() => {
@@ -194,6 +237,8 @@ function handleSignalSwitch(event) {
   }
   el.lamp.classList.toggle("is-on", event.type === "down");
   signalBuilder.handle(event);
+  if (event.type === "down") gapMeter.stop();
+  else gapMeter.start(event.t, state.unit);
 }
 
 function onSymbol(symbol) {
@@ -201,13 +246,38 @@ function onSymbol(symbol) {
   renderSymbols();
 }
 
+/**
+ * Show a finished letter right away (provisional feedback). The letter is decoded
+ * by the backend; the word decode later is still the authoritative text.
+ */
+function onLetter(events) {
+  const slot = { char: PENDING_LETTER };
+  state.provisional += " ";
+  state.letters.push(slot);
+  renderSymbols();
+  renderLetters();
+  api
+    .decode(events, state.unit)
+    .then((text) => {
+      slot.char = text;
+    })
+    .catch((err) => {
+      console.error("Letter decode failed:", err);
+      showStatus(`Could not show the last letter: ${err.message}`);
+      slot.char = "?";
+    })
+    .finally(renderLetters);
+}
+
 /** Decode one finished word. Words are decoded in order, one request at a time. */
 function onWord(events) {
   const word = { symbols: state.provisional };
   const unit = state.unit;
   state.provisional = "";
+  state.letters = [];
   state.pendingWords.push(word);
   renderSymbols();
+  renderLetters();
   state.decodeChain = state.decodeChain.then(async () => {
     try {
       const text = await api.decode(events, unit);

@@ -10,7 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -26,7 +26,11 @@ from app.models import (
     DecodeResponse,
 )
 from app.morse.decoder import decode_events
-from app.morse.timing import SignalEvent, estimate_unit
+from app.morse.timing import (
+    SignalEvent,
+    estimate_unit,
+    estimate_unit_from_dots_and_dashes,
+)
 
 # Resolved from this file (repo_root/backend/app/main.py), not the CWD.
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -71,8 +75,17 @@ def health() -> dict[str, str]:
 
 @app.post("/api/calibrate")
 def calibrate(body: CalibrateRequest) -> CalibrateResponse:
-    """Estimate the user's unit time (ms) from their press durations."""
-    return CalibrateResponse(unit=estimate_unit(body.durations))
+    """Estimate the user's unit time (ms) from dots, or from dots and dashes.
+
+    Responds with HTTP 422 when the dashes are not longer than the dots on average.
+    """
+    if body.durations is not None:
+        return CalibrateResponse(unit=estimate_unit(body.durations))
+    try:
+        unit = estimate_unit_from_dots_and_dashes(body.dots, body.dashes)
+    except ValueError as err:
+        raise HTTPException(status_code=422, detail=str(err)) from err
+    return CalibrateResponse(unit=unit)
 
 
 @app.post("/api/decode")

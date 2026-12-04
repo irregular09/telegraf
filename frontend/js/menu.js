@@ -17,7 +17,8 @@ const byId = (id) => document.getElementById(id);
  * Invalid or missing fields use the defaults. A null scanIntervalMs means
  * "derive the Scan_Interval from the Unit" (Requirement 14.1).
  * @param {unknown} stored
- * @returns {{scanIntervalMs: number | null, clickSound: boolean, visualSymbols: boolean}}
+ * @returns {{scanIntervalMs: number | null, clickSound: boolean, visualSymbols: boolean,
+ *            showReference: boolean}}
  */
 export function normalizeSettings(stored) {
   const s = stored !== null && typeof stored === "object" ? stored : {};
@@ -29,6 +30,7 @@ export function normalizeSettings(stored) {
         : null,
     clickSound: typeof s.clickSound === "boolean" ? s.clickSound : true,
     visualSymbols: typeof s.visualSymbols === "boolean" ? s.visualSymbols : true,
+    showReference: typeof s.showReference === "boolean" ? s.showReference : true,
   };
 }
 
@@ -178,6 +180,7 @@ export function bindSettingsDialog({ getSettings, getIntervalMs, onOpen, onClose
   const interval = byId("scan-interval");
   const clickSound = byId("click-sound");
   const visualSymbols = byId("visual-symbols");
+  const showReference = byId("show-reference");
   let shownInterval = null;
 
   byId("settings-button").addEventListener("click", () => {
@@ -186,6 +189,7 @@ export function bindSettingsDialog({ getSettings, getIntervalMs, onOpen, onClose
     interval.value = String(shownInterval);
     clickSound.checked = settings.clickSound;
     visualSymbols.checked = settings.visualSymbols;
+    showReference.checked = settings.showReference;
     onOpen();
     dialog.showModal();
   });
@@ -198,6 +202,7 @@ export function bindSettingsDialog({ getSettings, getIntervalMs, onOpen, onClose
       scanIntervalMs: changed ? clampScanInterval(typed) : previous.scanIntervalMs,
       clickSound: clickSound.checked,
       visualSymbols: visualSymbols.checked,
+      showReference: showReference.checked,
     };
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     onClose(settings);

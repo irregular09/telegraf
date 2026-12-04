@@ -28,9 +28,12 @@
     <main>
       <section id="calibrate" class="screen" aria-labelledby="calibrate-heading" hidden>
         <h2 id="calibrate-heading">Calibrate</h2>
-        <p>Send 5 short dots at your natural speed. Use any key, a click, or a tap.</p>
+        <p id="calibrate-instruction">
+          Send 5 short dots at your natural speed. Use any key, a click, or a tap.
+        </p>
         <p class="counter">
-          Dots recorded: <span id="calibrate-count">0 / 5</span>
+          <span id="calibrate-kind">Dots</span> recorded:
+          <span id="calibrate-count">0 / 5</span>
         </p>
       </section>
 
@@ -41,9 +44,24 @@
           <p class="label">Current letter</p>
         </div>
         <p id="symbols" class="symbols" aria-label="Current dots and dashes"></p>
+        <p class="label">Pause</p>
+        <div id="gap-meter" class="gap-meter" aria-hidden="true">
+          <div class="gap-track"><div class="gap-fill"></div></div>
+          <span class="gap-mark" data-mark="letter">letter</span>
+          <span class="gap-mark" data-mark="word">word</span>
+        </div>
+        <p class="label">Current word</p>
+        <p id="letters" class="message-text"></p>
         <p class="label">Message</p>
         <p id="raw-text" class="message-text" aria-live="polite"></p>
-        <p class="hint">Pause for a new word. Pause longer to finish the message.</p>
+        <p class="hint">
+          Wait for "✓ letter" before the next letter, and "✓ word" before the next word.
+          Pause longer to finish the message.
+        </p>
+        <div id="morse-reference" class="reference" aria-label="Morse reference">
+          <p class="label">Morse reference</p>
+          <ol class="reference-list"></ol>
+        </div>
       </section>
 
       <section id="menu" class="screen" aria-labelledby="menu-heading" hidden>
@@ -95,6 +113,11 @@
         <label class="field check" for="visual-symbols">
           <input id="visual-symbols" name="visualSymbols" type="checkbox" checked>
           <span>Show dots and dashes</span>
+        </label>
+
+        <label class="field check" for="show-reference">
+          <input id="show-reference" name="showReference" type="checkbox" checked>
+          <span>Show Morse reference</span>
         </label>
 
         <button id="settings-close" class="button" type="submit" value="close">Done</button>

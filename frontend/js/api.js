@@ -58,6 +58,20 @@ export async function calibrate(durations) {
 }
 
 /**
+ * Estimate the user's unit time from their own short and long presses.
+ * @param {number[]} dots short-press durations in ms
+ * @param {number[]} dashes long-press durations in ms
+ * @returns {Promise<number>} the unit time in ms
+ */
+export async function calibrateDotsAndDashes(dots, dashes) {
+  const data = await request("POST", "/api/calibrate", { dots, dashes });
+  if (typeof data.unit !== "number") {
+    throw new Error("Calibrate response has no numeric unit");
+  }
+  return data.unit;
+}
+
+/**
  * Decode timed signal events into text.
  * @param {{on: boolean, ms: number}[]} events
  * @param {number} unit the calibrated unit time in ms

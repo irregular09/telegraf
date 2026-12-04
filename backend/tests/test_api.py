@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app.morse.encoder import encode_timings
-from app.morse.timing import estimate_unit
+from app.morse.timing import estimate_unit, estimate_unit_from_dots_and_dashes
 
 client = TestClient(app)
 
@@ -39,6 +39,49 @@ def test_calibrate_returns_engine_estimate() -> None:
 
     assert response.status_code == 200
     assert response.json() == {"unit": estimate_unit(durations)}
+
+
+def test_calibrate_with_dots_and_dashes_returns_engine_estimate() -> None:
+    """Dot + dash calibration uses estimate_unit_from_dots_and_dashes."""
+    dots = [140, 160, 150, 155, 145]
+    dashes = [420, 480, 450, 300, 600]
+
+    response = client.post("/api/calibrate", json={"dots": dots, "dashes": dashes})
+
+    assert response.status_code == 200
+    assert response.json() == {"unit": estimate_unit_from_dots_and_dashes(dots, dashes)}
+    assert response.json() == {"unit": 150.0}
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"dots": [100]},
+        {"dashes": [300]},
+        {"durations": [100], "dots": [100], "dashes": [300]},
+        {"dots": [], "dashes": [300]},
+        {"dots": [100], "dashes": [300] * 2001},
+        {"dots": [100], "dashes": [300, -1]},
+        {"dots": [300, 300], "dashes": [200, 250]},
+        {},
+    ],
+    ids=[
+        "dots-only",
+        "dashes-only",
+        "both-forms",
+        "empty-dots",
+        "too-many-dashes",
+        "negative-dash",
+        "dashes-not-longer",
+        "empty-body",
+    ],
+)
+def test_calibrate_rejects_bad_dot_dash_body(body: dict) -> None:
+    """Malformed or inconsistent dot + dash bodies get HTTP 422 with a reason."""
+    response = client.post("/api/calibrate", json=body)
+
+    assert response.status_code == 422
+    assert response.json()["detail"]
 
 
 def test_decode_ideal_timings_of_demo_sentence() -> None:

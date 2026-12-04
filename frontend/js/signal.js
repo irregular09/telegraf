@@ -58,40 +58,60 @@ export function classify(ms, unit) {
  *   release, records the gap since that release as an off-event.
  * - `up` records the on-event, calls `onSymbol`, and starts the word timer
  *   (WORD_GAP_UNITS * unit) and message-end timer (MESSAGE_END_UNITS * unit).
+ * - `up` also starts the letter timer (LETTER_GAP_UNITS * unit). It calls
+ *   `onLetter(events)` with the finished letter's events, for provisional
+ *   on-screen feedback only; the word decode stays authoritative.
  * - The word timer calls `onWord(events)` with the word's events (ending with
  *   an on-event; the trailing gap is never included) and starts a new word.
  * - The message-end timer calls `onMessageEnd()`.
  *
- * Every `ms` value handed to `onWord` is clamped to [MIN_EVENT_MS, MAX_EVENT_MS].
+ * Every `ms` value handed to `onLetter` and `onWord` is clamped to
+ * [MIN_EVENT_MS, MAX_EVENT_MS].
  *
  * @param {{unit: number, onSymbol: (s: "." | "-") => void,
+ *          onLetter: (events: {on: boolean, ms: number}[]) => void,
  *          onWord: (events: {on: boolean, ms: number}[]) => void,
  *          onMessageEnd: () => void}} options
  * @returns {{handle: (e: {type: "down" | "up", t: number}) => void,
  *            reset: () => void, setUnit: (unit: number) => void}}
  */
-export function createSignalBuilder({ unit, onSymbol, onWord, onMessageEnd }) {
+export function createSignalBuilder({ unit, onSymbol, onLetter, onWord, onMessageEnd }) {
   let currentUnit = requireUnit(unit);
   const emitSymbol = requireCallback("onSymbol", onSymbol);
+  const emitLetter = requireCallback("onLetter", onLetter);
   const emitWord = requireCallback("onWord", onWord);
   const emitMessageEnd = requireCallback("onMessageEnd", onMessageEnd);
 
   let events = [];
+  let letterEvents = []; // events of the letter in progress (no gap after the letter)
   let downT = null; // timestamp of the current press, or null when released
   let lastUpT = null; // timestamp of the last release in the current word
+  let letterTimer = null;
   let wordTimer = null;
   let messageTimer = null;
 
   function clearTimers() {
+    clearTimeout(letterTimer);
     clearTimeout(wordTimer);
     clearTimeout(messageTimer);
+    letterTimer = null;
     wordTimer = null;
     messageTimer = null;
   }
 
   function startNewWord() {
     events = [];
+    letterEvents = [];
     lastUpT = null;
+  }
+
+  function flushLetter() {
+    letterTimer = null;
+    const letter = letterEvents;
+    letterEvents = [];
+    if (letter.length > 0) {
+      emitLetter(letter);
+    }
   }
 
   function flushWord() {
@@ -109,7 +129,10 @@ export function createSignalBuilder({ unit, onSymbol, onWord, onMessageEnd }) {
     }
     clearTimers();
     if (lastUpT !== null) {
-      events.push({ on: false, ms: clampMs(t - lastUpT) });
+      const gap = { on: false, ms: clampMs(t - lastUpT) };
+      events.push(gap);
+      // A letter still in progress means the gap was short: it stays inside the letter.
+      if (letterEvents.length > 0) letterEvents.push(gap);
     }
     downT = t;
   }
@@ -120,10 +143,13 @@ export function createSignalBuilder({ unit, onSymbol, onWord, onMessageEnd }) {
     }
     const held = t - downT;
     downT = null;
-    events.push({ on: true, ms: clampMs(held) });
+    const press = { on: true, ms: clampMs(held) };
+    events.push(press);
+    letterEvents.push(press);
     lastUpT = t;
     emitSymbol(classify(held, currentUnit));
 
+    letterTimer = setTimeout(flushLetter, LETTER_GAP_UNITS * currentUnit);
     wordTimer = setTimeout(flushWord, WORD_GAP_UNITS * currentUnit);
     messageTimer = setTimeout(() => {
       messageTimer = null;

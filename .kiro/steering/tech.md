@@ -43,7 +43,8 @@ vanilla-JS frontend. No frontend build step.
 - **No database.** State lives in the browser session; settings may use localStorage.
 
 ## API (initial)
-- `POST /api/calibrate` - body: list of press durations (ms) -> estimated unit time (ms)
+- `POST /api/calibrate` - body: `{durations}` (dots only) or `{dots, dashes}` (ms)
+  -> estimated unit time (ms); with dots and dashes, unit = (mean dot + mean dash) / 4
 - `POST /api/decode` - body: list of signal events `{on: bool, ms: number}` + unit -> text
 - `POST /api/correct` - body: raw text -> `{original, corrected, suggestions, source}`
   where `source` is `"llm"` or `"fallback"`

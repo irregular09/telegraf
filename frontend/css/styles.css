@@ -124,6 +124,105 @@ main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
   background: var(--brass);
 }
 
+/* Gap meter: fills while the switch is released. Marks show the letter and word
+   thresholds; a reached mark gains a "✓", an underline and a thicker line. */
+.gap-meter {
+  position: relative;
+  height: calc(40px + 2.2rem);
+  margin: 0 0 1rem;
+}
+
+.gap-track {
+  height: 40px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gap-fill {
+  width: 0;
+  height: 100%;
+  background: var(--brass); /* about 4.3:1 against the card, above the 3:1 for UI parts */
+}
+
+.gap-mark {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gap-mark::before {
+  content: "";
+  width: 6px;
+  height: 40px;
+  margin-bottom: 0.2rem;
+  background: var(--ink);
+}
+
+.gap-mark.is-reached {
+  font-weight: 900;
+  text-decoration: underline 4px;
+}
+
+.gap-mark.is-reached::before { width: 12px; }
+
+/* Morse reference card. Matching letters get a thick ink border, a fill and bold
+   text; an exact match adds a "✓"; the rest are dimmed but stay above 4.5:1. */
+.reference { margin-top: 1rem; }
+
+.reference-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 0.4rem;
+}
+
+.reference-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: var(--target);
+  padding: 0.25rem 0.5rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--brass);
+  border-radius: 6px;
+}
+
+.reference-letter { font-size: 1.5rem; font-weight: 800; }
+
+.reference-code {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.reference-item.is-match {
+  background: var(--brass-light); /* ink on it is above 12:1 */
+  border: 4px solid var(--ink);
+}
+
+.reference-item.is-exact { outline: 4px solid var(--ink); outline-offset: 2px; }
+.reference-item.is-exact .reference-letter::before { content: "✓ "; }
+
+.reference-item.is-dimmed {
+  color: #5e5a52; /* about 6.7:1 on --card, still readable */
+  border-style: dashed;
+  font-weight: 400;
+}
+
+.reference-item.is-dimmed .reference-letter,
+.reference-item.is-dimmed .reference-code { font-weight: 400; }
+
 /* Correction panel: "You typed" and "Suggestion", clearly labeled. */
 .correction {
   display: grid;

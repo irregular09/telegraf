@@ -1,8 +1,8 @@
 """Pydantic request and response models for the Telegraf HTTP API."""
 
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, Field, StrictBool
+from pydantic import BaseModel, Field, StrictBool, model_validator
 
 MAX_ITEMS = 2000
 MAX_TEXT = 2000
@@ -15,10 +15,28 @@ Duration = Annotated[
 ]
 
 
-class CalibrateRequest(BaseModel):
-    """Body of POST /api/calibrate: the user's press durations in ms."""
+DurationList = Annotated[list[Duration], Field(min_length=1, max_length=MAX_ITEMS)]
 
-    durations: Annotated[list[Duration], Field(min_length=1, max_length=MAX_ITEMS)]
+
+class CalibrateRequest(BaseModel):
+    """Body of POST /api/calibrate, in one of two forms (durations in ms).
+
+    - ``{"durations": [...]}``: dots only.
+    - ``{"dots": [...], "dashes": [...]}``: the user's short and long presses.
+    """
+
+    durations: DurationList | None = None
+    dots: DurationList | None = None
+    dashes: DurationList | None = None
+
+    @model_validator(mode="after")
+    def check_one_form(self) -> Self:
+        """Require exactly one form: ``durations``, or both ``dots`` and ``dashes``."""
+        has_pair = self.dots is not None and self.dashes is not None
+        has_partial = (self.dots is None) != (self.dashes is None)
+        if has_partial or (self.durations is not None) == has_pair:
+            raise ValueError("Send either 'durations', or both 'dots' and 'dashes'.")
+        return self
 
 
 class CalibrateResponse(BaseModel):

@@ -38,6 +38,8 @@ telegraf/
 │       ├── switch-input.js   # Single-switch input (keyboard / mouse / touch)
 │       ├── blink-input.js    # Webcam blink detection via MediaPipe
 │       ├── signal.js         # Turns press/release events into timed signal events
+│       ├── gap-meter.js      # Pause meter with "letter" and "word" marks
+│       ├── morse-reference.js # A-Z reference card with live prefix hints
 │       ├── api.js            # All fetch calls to the backend
 │       ├── speech.js         # Text-to-speech
 │       ├── menu.js           # Scanning menu, quick-phrase board, settings dialog
