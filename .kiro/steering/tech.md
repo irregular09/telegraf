@@ -9,7 +9,7 @@ A single deployable web app: a Python FastAPI backend that also serves a static
 vanilla-JS frontend. No frontend build step.
 
 ## Backend
-- **Python 3.11**
+- **Python 3.13**
 - **FastAPI** + **Uvicorn** for the HTTP API and static file serving
 - **Pydantic v2** for request/response models
 - **pytest** + **Hypothesis** for tests (property-based testing is a first-class tool here)

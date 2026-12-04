@@ -1,0 +1,4 @@
+# Development-only tools: tests and linting (see .kiro/steering/tech.md).
+pytest
+hypothesis
+ruff

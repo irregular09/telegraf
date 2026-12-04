@@ -1,0 +1,332 @@
+{
+  "pbtResults": {
+    "1.2 Write tests in `backend/tests/test_codebook.py`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796377838111
+    },
+    "2.2 Write tests in `backend/tests/test_timing.py`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796377858195
+    },
+    "3.2 Write encoder tests in `backend/tests/test_encoder_decoder.py`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796378082097
+    },
+    "4.2 Write the text round trip test in `backend/tests/test_encoder_decoder.py`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796378206855
+    },
+    "4.3 Write the timing round trip test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796378294839
+    },
+    "4.4 Write the scale invariance test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796378381393
+    },
+    "4.5 Write the jitter tolerance test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796378606125
+    },
+    "4.6 Write the total decoder test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796378721088
+    },
+    "4.7 Write the unknown-letter test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796378892396
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `backend/app/morse/__init__.py` and `codebook.py`": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375052019
+      },
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375068720
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377269736
+      }
+    ],
+    "1.2 Write tests in `backend/tests/test_codebook.py`": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375052976
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377274478
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377896856
+      }
+    ],
+    "2.1 Create `backend/app/morse/timing.py`": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375053378
+      },
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375069097
+      },
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375424764
+      }
+    ],
+    "2.2 Write tests in `backend/tests/test_timing.py`": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375053565
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377275435
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377897190
+      }
+    ],
+    "3.1 Create `backend/app/morse/encoder.py`": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375053657
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377275856
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377897392
+      }
+    ],
+    "3.2 Write encoder tests in `backend/tests/test_encoder_decoder.py`": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375053736
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377921431
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378098839
+      }
+    ],
+    "4.1 Create `backend/app/morse/decoder.py`": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375053812
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377919521
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378098660
+      }
+    ],
+    "4.2 Write the text round trip test in `backend/tests/test_encoder_decoder.py`": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375053928
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378104801
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378223010
+      }
+    ],
+    "4.3 Write the timing round trip test": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375054154
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378230252
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378312485
+      }
+    ],
+    "4.4 Write the scale invariance test": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375054312
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378317284
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378416636
+      }
+    ],
+    "4.5 Write the jitter tolerance test": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375054388
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378421584
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378626474
+      }
+    ],
+    "4.6 Write the total decoder test": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375054541
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378631127
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378741698
+      }
+    ],
+    "4.7 Write the unknown-letter test": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375054798
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378746222
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378970570
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375055081
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378975738
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796379067420
+      }
+    ],
+    "6.1 Fix lint and format issues": [
+      {
+        "executionId": "d780a9b6-2384-4a1a-8564-38b3bfaef827",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796375055387
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796379072843
+      },
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796379476749
+      }
+    ],
+    "1. Implement the codebook": [
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377897006
+      }
+    ],
+    "2. Implement timing and calibration": [
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796377897268
+      }
+    ],
+    "3. Implement the encoder": [
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378099015
+      }
+    ],
+    "4. Implement the decoder": [
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796378970667
+      }
+    ],
+    "6. Quality pass": [
+      {
+        "executionId": "c8618223-1766-49df-8846-bd27fff6673d",
+        "chatSessionId": "sess_da3ac3aa-191c-43e9-b732-8a1761017f76",
+        "timestamp": 1796379476937
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+# Put backend/ on sys.path so tests can `from app.morse... import ...`.
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
+
+[tool.ruff]
+# `app` lives in backend/, so mark it first-party for import sorting.
+src = ["backend"]
+# Spec and steering docs contain illustrative Python snippets, not project code.
+extend-exclude = [".kiro"]
