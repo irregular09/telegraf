@@ -51,7 +51,7 @@ vanilla-JS frontend. No frontend build step.
 
 ## Commands
 - Install: `pip install -r requirements.txt`
-- Run: `uvicorn backend.app.main:app --reload`
+- Run: `uvicorn app.main:app --app-dir backend --reload`
 - Test: `pytest -q`
 - Lint: `ruff check . && ruff format --check .`
 

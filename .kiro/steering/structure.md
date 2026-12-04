@@ -40,6 +40,7 @@ telegraf/
 │       ├── signal.js         # Turns press/release events into timed signal events
 │       ├── api.js            # All fetch calls to the backend
 │       ├── speech.js         # Text-to-speech
+│       ├── menu.js           # Scanning menu, quick-phrase board, settings dialog
 │       └── phrases.js        # Quick-phrase board
 ├── Dockerfile
 ├── requirements.txt

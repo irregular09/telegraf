@@ -1,0 +1,356 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add dependencies and package markers": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392282692
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392301542
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392520584
+      }
+    ],
+    "2.1 Create the embedded word list in `backend/app/correction/words.py`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392284682
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392525790
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392744858
+      }
+    ],
+    "2.2 Implement `backend/app/correction/base.py`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392286310
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392749397
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392803539
+      }
+    ],
+    "2.3 Implement `backend/app/correction/fallback.py`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392286644
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392808223
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392871697
+      }
+    ],
+    "3.1 Create Pydantic models in `backend/app/models.py`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392287084
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392526009
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392745103
+      }
+    ],
+    "3.2 Create API routes in `backend/app/main.py`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392287191
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392876803
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392942725
+      }
+    ],
+    "3.3 Write example tests in `backend/tests/test_api.py`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392287386
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392947609
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393322259
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392287695
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393327471
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393415424
+      }
+    ],
+    "5.1 Create `frontend/index.html` and `frontend/css/styles.css`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392288606
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393423358
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393645645
+      }
+    ],
+    "5.2 Create `frontend/js/switch-input.js`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289052
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393423645
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393645885
+      }
+    ],
+    "5.3 Create `frontend/js/signal.js`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289165
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393424067
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393646391
+      }
+    ],
+    "5.4 Create `frontend/js/api.js`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289284
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393425588
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393647432
+      }
+    ],
+    "5.5 Create `frontend/js/speech.js`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289399
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393425824
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393648903
+      }
+    ],
+    "5.6 Create `frontend/js/phrases.js`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289501
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393649249
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393799243
+      }
+    ],
+    "5.7 Create `frontend/js/app.js`: startup, calibration, and signaling": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289605
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393804898
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394146126
+      }
+    ],
+    "5.8 Extend `frontend/js/app.js`: message end, menu, phrases, settings": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289699
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394192091
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394637087
+      }
+    ],
+    "6.1 Add the static mount to `backend/app/main.py`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289789
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394643020
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394884103
+      }
+    ],
+    "6.3 Add install, run, test, and lint commands to `README.md`": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289886
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394643229
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394884416
+      }
+    ],
+    "7. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392289978
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394892084
+      },
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796395063611
+      }
+    ],
+    "2. Implement the fallback corrector": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796392871937
+      }
+    ],
+    "3. Implement the HTTP API": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796393322721
+      }
+    ],
+    "5. Build the frontend modules": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394637361
+      }
+    ],
+    "6. Wire the frontend into the backend": [
+      {
+        "executionId": "235534f2-4bda-4c9a-8a15-2681be332ba3",
+        "chatSessionId": "sess_fd561bd1-55f7-4bea-aecc-8a023d30ef0e",
+        "timestamp": 1796394884567
+      }
+    ]
+  }
+}

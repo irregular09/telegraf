@@ -1,0 +1,5 @@
+# Runtime dependencies (see .kiro/steering/tech.md).
+# httpx backs fastapi.testclient.TestClient in backend/tests/test_api.py.
+fastapi
+uvicorn
+httpx
